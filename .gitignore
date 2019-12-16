@@ -10,6 +10,7 @@
 bin/
 gen/
 build/
+gradle/
 
 # local configuration file (for Android sdk path, etc)
 local.properties

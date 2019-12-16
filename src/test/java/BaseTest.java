@@ -1,7 +1,7 @@
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import Enums.DriverType;
-import WebDriverFactory.DriverFactory;
+import Factory.DriverFactory;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.WebDriver;
 

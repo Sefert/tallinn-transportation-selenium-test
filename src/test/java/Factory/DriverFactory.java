@@ -1,7 +1,8 @@
-package WebDriverFactory;
+package Factory;
 
 import Enums.DriverType;
 import Util.PropertyLoader;
+import jdk.nashorn.internal.objects.annotations.Getter;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.firefox.FirefoxDriver;
@@ -18,7 +19,8 @@ https://www.vinsguru.com/selenium-webdriver-factory-design-pattern-using-java-8-
 public class DriverFactory {
 
     private static final Map<DriverType, Supplier<WebDriver>> driverMap = new HashMap<>();
-    private static Properties properties;
+
+    public static Properties properties;
 
     //chrome driver supplier
     private static final Supplier<WebDriver> chromeDriverSupplier = () -> {
@@ -34,6 +36,7 @@ public class DriverFactory {
 
     //add all the drivers into a map
     static{
+        //TODO: init properties elsewhere
         properties = PropertyLoader.loadApplicationProperties();
 
         driverMap.put(DriverType.CHROME, chromeDriverSupplier);
